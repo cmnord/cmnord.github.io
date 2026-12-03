@@ -1,0 +1,73 @@
+{% if site.buttondown_email %}
+<figure><a href="{{ page.url | relative_url }}#expression-axes"><img src="{{ '/assets/img/how-i-found-my-voice/expression-axes.png' | relative_url }}" alt="Speed of expression versus bother to others. Silent speech is nearly as fast as dictation and as quiet as typing." width="560" style="max-width: 100%; height: auto;"></a></figure>
+{% else %}
+<figure id="expression-axes">
+  <svg viewBox="0 0 560 400" role="img"
+       aria-labelledby="expression-axes-title expression-axes-desc">
+    <title id="expression-axes-title">Speed of expression versus bother to others</title>
+    <desc id="expression-axes-desc">A two-axis chart. The horizontal axis is speed of expression, from slow on the left to fast on the right. The vertical axis is bother to others, from sitting silently at the bottom to shouting at the top. Handwriting sits far left near the bottom: silent but slowest. Typing on a keyboard sits bottom left: quiet but slow. Typing on a mechanical keyboard sits directly above it: just as slow, but noisy. Dictation sits top right: fast but bothersome. Whispering sits just below dictation and almost as fast. Silent speech sits bottom right: quiet and nearly as fast as dictation, with a slight slowdown while you learn it. Mind reading sits in the far bottom-right corner, marked with a question mark.</desc>
+    <defs>
+      <marker id="expression-axes-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="ea-arrowhead" d="M1 1 9 5 1 9" fill="none" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <g class="ea-axes" marker-start="url(#expression-axes-arrow)" marker-end="url(#expression-axes-arrow)">
+      <line x1="70" y1="200" x2="490" y2="200" />
+      <line x1="280" y1="372" x2="280" y2="28" />
+    </g>
+    <g class="ea-ends">
+      <text x="62" y="205" text-anchor="end">slow</text>
+      <text x="498" y="205">fast</text>
+      <text x="280" y="16" text-anchor="middle">shouting</text>
+      <text x="280" y="394" text-anchor="middle">sitting silently</text>
+    </g>
+    <g class="ea-titles">
+      <text x="484" y="222" text-anchor="end">speed of expression</text>
+      <text transform="translate(302 34) rotate(-90)" text-anchor="end">bother to others</text>
+    </g>
+    <g class="ea-dots">
+      <circle cx="104" cy="338" r="6" />
+      <text x="116" y="343">handwriting</text>
+      <circle cx="200" cy="270" r="6" />
+      <text x="188" y="275" text-anchor="end">typing on a keyboard</text>
+      <circle cx="200" cy="128" r="6" />
+      <text x="188" y="124" text-anchor="end">typing on a<tspan x="188" dy="18">mechanical keyboard</tspan></text>
+      <circle cx="444" cy="88" r="6" />
+      <text x="432" y="93" text-anchor="end">dictation</text>
+      <circle cx="434" cy="160" r="6" />
+      <text x="422" y="165" text-anchor="end">whispering</text>
+      <circle class="ea-highlight" cx="424" cy="300" r="7.5" />
+      <text class="ea-highlight" x="411" y="305" text-anchor="end">silent speech</text>
+      <circle class="ea-maybe" cx="478" cy="352" r="6" />
+      <text class="ea-maybe" x="466" y="357" text-anchor="end">mind reading?</text>
+    </g>
+  </svg>
+  <style>
+    #expression-axes { max-width: 560px; margin-inline: auto; }
+    #expression-axes svg { display: block; width: 100%; height: auto; overflow: visible; }
+    #expression-axes text {
+      font-family: var(--font-sans); font-size: 15px; fill: var(--color-text);
+      paint-order: stroke; stroke: var(--color-bg); stroke-width: 4px; stroke-linejoin: round;
+    }
+    #expression-axes .ea-axes line, #expression-axes .ea-arrowhead { stroke: var(--color-muted); stroke-width: 1.5; }
+    #expression-axes .ea-ends text { fill: var(--color-muted); font-style: italic; }
+    #expression-axes .ea-titles text {
+      fill: var(--color-muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    }
+    #expression-axes .ea-dots circle { fill: var(--color-text); }
+    #expression-axes { --ea-highlight: var(--color-accent); }
+    html[data-theme="dark"] #expression-axes { --ea-highlight: #5fb3bc; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #expression-axes { --ea-highlight: #5fb3bc; }
+    }
+    #expression-axes circle.ea-highlight { fill: var(--ea-highlight); }
+    #expression-axes text.ea-highlight { fill: var(--ea-highlight); font-weight: 600; }
+    #expression-axes circle.ea-maybe {
+      fill: none; stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 3 2.5;
+    }
+    #expression-axes text.ea-maybe { fill: var(--color-muted); }
+  </style>
+</figure>
+{% endif %}

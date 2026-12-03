@@ -1,0 +1,178 @@
+{% if site.buttondown_email %}
+<figure><a href="{{ page.url | relative_url }}#working-the-phones"><img src="{{ '/assets/img/how-i-found-my-voice/working-the-phones.png' | relative_url }}" alt="Five agent workspaces in a sidebar, with unread workspaces in bold. Open the animation on the blog." width="640" style="max-width: 100%; height: auto;"></a></figure>
+{% else %}
+<figure id="working-the-phones" aria-label="Five agent workspaces in a sidebar. Unread workspaces turn bold, then a cursor opens them.">
+  <div class="phones-scene">
+    <div class="phones-sidebar">
+      <div class="phones-heading">P1</div>
+      <div class="phones-row selected" data-agent="1"><i></i><span>Agent Web Artifa…</span><small>38m</small></div>
+      <div class="phones-row unread" data-agent="2"><i></i><span>Dealdesk Triage L…</span><small>1h</small></div>
+      <div class="phones-heading">P2</div>
+      <div class="phones-empty"><i></i>Drag a workspace here</div>
+      <div class="phones-heading">AFK zone</div>
+      <div class="phones-row" data-agent="3"><i></i><span>EKO-1426 Typin…</span><small>1h</small></div>
+      <div class="phones-row unread" data-agent="4"><i></i><span>Redline Multi-D…</span><small>1h</small></div>
+      <div class="phones-row" data-agent="5"><i></i><span>Echo Agent Propo…</span><small>2h</small></div>
+      <div class="phones-folder"><b></b>waiting on customer<i></i></div>
+      <div class="phones-heading">My workspaces</div>
+      <div class="phones-pointer" aria-hidden="true"></div>
+    </div>
+    <div class="phones-chat" aria-hidden="true">
+      <div class="phones-thread" data-thread="1">
+        <div class="phones-answer">
+          <div class="phones-lines"><i style="width:73%"></i></div>
+          <div class="phones-lines"><i></i><i style="width:94%"></i></div>
+          <div class="phones-lines"><i></i><i style="width:90%"></i></div>
+          <div class="phones-lines"><i></i><i style="width:29%"></i></div>
+        </div>
+        <div class="phones-bubble"><i></i></div>
+        <div class="phones-result">
+          <div class="phones-meta"><i></i></div>
+          <div class="phones-lines"><i></i><i style="width:98%"></i><i style="width:46%"></i></div>
+          <div class="phones-meta"><i></i></div>
+        </div>
+      </div>
+      <div class="phones-thread phones-flow" data-thread="2" hidden>
+        <div class="phones-prompt"><i></i></div>
+        <div class="phones-lines"><i></i><i style="width:67%"></i></div>
+        <div class="phones-checklist"><i></i><i></i><i></i><i></i></div>
+        <div class="phones-prompt"><i></i><i></i></div>
+        <div class="phones-lines"><i></i><i style="width:42%"></i></div>
+      </div>
+      <div class="phones-thread phones-flow" data-thread="3" hidden>
+        <div class="phones-lines"><i style="width:89%"></i><i style="width:55%"></i></div>
+        <div class="phones-code"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="phones-lines"><i></i><i></i><i style="width:58%"></i></div>
+      </div>
+      <div class="phones-thread phones-flow" data-thread="4" hidden>
+        <div class="phones-lines"><i style="width:43%"></i></div>
+        <div class="phones-prompt"><i></i><i></i></div>
+        <div class="phones-lines"><i></i><i style="width:71%"></i></div>
+        <div class="phones-prompt"><i></i></div>
+        <div class="phones-lines"><i></i><i></i><i style="width:48%"></i></div>
+        <div class="phones-prompt"><i></i></div>
+      </div>
+      <div class="phones-thread phones-flow" data-thread="5" hidden>
+        <div class="phones-prompt"><i></i></div>
+        <div class="phones-lines"><i></i><i style="width:76%"></i></div>
+        <div class="phones-preview-card"><i></i><i></i></div>
+        <div class="phones-lines"><i style="width:85%"></i><i style="width:39%"></i></div>
+      </div>
+      <div class="phones-composer"><i></i></div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  #working-the-phones { container-type: inline-size; position: relative; width: 100%; margin: 1.5rem 0; }
+  #working-the-phones .phones-scene {
+    display: flex; aspect-ratio: 4 / 3; overflow: hidden; background: white;
+    font: 1.488095cqw/1 -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: normal; text-align: left; color: #716e6e;
+  }
+  .phones-scene * { box-sizing: border-box; }
+  .phones-sidebar { position: relative; flex: 0 0 37.5%; background: #fdfcfc; border-right: .1em solid #eae8e6; padding-top: .35em; }
+  .phones-sidebar::before { content: ""; position: absolute; inset: .2em 0 auto; height: .1em; background: #e5e4e4; }
+  .phones-heading, .phones-empty, .phones-folder, .phones-row { display: flex; align-items: center; }
+  .phones-heading { height: 3.167em; padding-left: 1em; font-size: 1.2em; font-weight: 500; color: #9b9999; }
+  .phones-row { height: 3.6em; margin: 0 .6em .2em; padding: 0 1em 0 .6em; border-radius: .6em; }
+  .phones-row.selected { background: #f1f0f0; }
+  .phones-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.4em; letter-spacing: -.014em; }
+  .phones-row.unread span { font-weight: 650; color: #423f3f; }
+  .phones-row small { margin-left: auto; padding-left: .4em; color: #9b9999; font-size: 1em; }
+  .phones-row i {
+    flex: none; width: 6.5em; height: 1.8em;
+    background: url("{{ '/assets/img/how-i-found-my-voice/workspace-icons.png' | relative_url }}") no-repeat 0 0 / 7.7em 9em;
+  }
+  .phones-row[data-agent="2"] i { background-position-y: -1.8em; }
+  .phones-row[data-agent="3"] i { width: 7.95em; background-position-y: -3.6em; }
+  .phones-row[data-agent="4"] i { width: 7.95em; background-position-y: -5.4em; }
+  .phones-row[data-agent="5"] i { background-position-y: -7.2em; }
+  .phones-empty { height: 2.714em; gap: .7em; padding-left: .95em; font-size: 1.4em; color: #b7b5b5; }
+  .phones-empty i { width: .84em; height: .84em; border: .08em dashed currentColor; border-radius: .22em; }
+  .phones-folder { height: 3.167em; margin-top: .3em; gap: .95em; padding: 0 1.45em 0 1.35em; font-size: 1.2em; font-weight: 500; color: #9b9999; }
+  .phones-folder b { width: .7em; height: .7em; background: linear-gradient(135deg,#ffe991,#ff9859); transform: rotate(45deg); }
+  .phones-folder i { width: .45em; height: .45em; margin-left: auto; border: solid #716e6e; border-width: .08em .08em 0 0; transform: rotate(45deg); }
+  .phones-chat { position: relative; flex: 1; overflow: hidden; }
+  .phones-thread { position: absolute; inset: 0 0 7.4em; overflow: hidden; }
+  .phones-answer, .phones-result { position: absolute; left: 2.9em; right: -.5em; }
+  .phones-answer { top: -.7em; }
+  .phones-lines { display: grid; grid-auto-rows: 2.4em; align-items: center; margin-bottom: 1.6em; }
+  .phones-chat i { display: block; height: .92em; border-radius: .28em; background: #eae8e6; }
+  .phones-flow { padding: 2.2em 1.8em 0 2.9em; }
+  .phones-prompt, .phones-code, .phones-preview-card { border-radius: .5em; background: #f9f7f5; padding: 1.8em; margin-bottom: 2.4em; }
+  .phones-prompt { width: 58%; margin-left: auto; }
+  .phones-prompt i + i { width: 62%; margin-top: 1em; }
+  .phones-checklist { display: grid; gap: 1.8em; padding: 1em 0 3em 2.6em; }
+  .phones-checklist i { position: relative; width: 75%; }
+  .phones-checklist i:nth-child(even) { width: 54%; }
+  .phones-checklist i::before { content: ""; position: absolute; left: -2.6em; top: -.2em; width: 1.1em; height: 1.1em; border: .1em solid #c9c5c1; border-radius: .2em; }
+  .phones-code { display: grid; gap: 1.2em; background: #f2f1f0; padding: 2.5em 2em; }
+  .phones-code i { width: 61%; background: #d9d6d3; }
+  .phones-code i:nth-child(even) { width: 74%; margin-left: 1.8em; }
+  .phones-code i:nth-child(3n) { width: 38%; margin-left: 3.6em; }
+  .phones-preview-card { border: .1em solid #eae8e6; background: white; }
+  .phones-preview-card i:first-child { height: 13em; background: #f2f1f0; }
+  .phones-preview-card i + i { width: 46%; margin-top: 1.5em; }
+  .phones-bubble { position: absolute; top: 22.3em; left: 24em; width: 23em; padding: 1.75em 1.6em; background: #f9f7f5; border-radius: .45em; }
+  .phones-bubble i { width: 16em; }
+  .phones-result { top: 29em; }
+  .phones-meta { height: 2.6em; padding-top: .35em; }
+  .phones-meta i { width: 15em; height: .7em; }
+  .phones-result .phones-lines { margin-bottom: .8em; }
+  .phones-composer { position: absolute; bottom: -1.2em; left: 1.6em; right: -3em; height: 8.6em; padding: 2.3em 1.9em; background: #fafaf9; border: .1em solid #eae8e6; border-radius: 1.2em; }
+  .phones-composer i { width: 19em; }
+  .phones-pointer { opacity: 0; position: absolute; left: 77%; top: 0; pointer-events: none;
+    width: 1.15em; height: 1.65em; filter: drop-shadow(0 0 .1em white); transition: top .19s ease, opacity .1s; }
+  .phones-pointer::after { content: ""; display: block; height: 100%; background: #35312e;
+    clip-path: polygon(0 0, 100% 62%, 59% 65%, 77% 94%, 59% 100%, 40% 70%, 10% 96%); }
+</style>
+
+<script>
+(() => {
+  const figure = document.getElementById("working-the-phones");
+  const rows = [...figure.querySelectorAll(".phones-row")];
+  const threads = figure.querySelectorAll(".phones-thread");
+  const pointer = figure.querySelector(".phones-pointer");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const order = [1, 2, 3, 4, 5, 2, 4];
+  let step = 0;
+  let phase = "ready";
+  let timer;
+  let visible = false;
+
+  function advance() {
+    const row = rows[order[step] - 1];
+    if (phase === "ready") {
+      row.classList.add("unread");
+      pointer.style.opacity = "0";
+      phase = "point";
+      schedule(325);
+    } else if (phase === "point") {
+      pointer.style.top = (row.offsetTop + row.offsetHeight * .55) + "px";
+      pointer.style.opacity = "1";
+      phase = "open";
+      schedule(250);
+    } else {
+      rows.forEach(item => item.classList.toggle("selected", item === row));
+      row.classList.remove("unread");
+      threads.forEach(thread => { thread.hidden = thread.dataset.thread !== row.dataset.agent; });
+      step = (step + 1) % order.length;
+      if (step === 0) rows[4].classList.add("unread");
+      phase = "ready";
+      schedule(step === 0 ? 1100 : 500);
+    }
+  }
+  function schedule(delay) {
+    clearTimeout(timer);
+    if (visible && !reducedMotion.matches && !document.hidden) timer = setTimeout(advance, delay);
+  }
+  reducedMotion.addEventListener("change", () => schedule(350));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule(350);
+  }).observe(figure);
+  document.addEventListener("visibilitychange", () => schedule(350));
+})();
+</script>
+{% endif %}
