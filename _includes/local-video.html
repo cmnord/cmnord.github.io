@@ -12,23 +12,28 @@
       loop=true
       muted=true
       controls=false
+      max_width="360px"
     %}
 {% endcomment %}
-<figure class="local-video">
-  <video
-    class="local-video__player"
-    aria-label="{{ include.title | escape }}"
-    preload="metadata"
-    poster="{{ include.poster | relative_url | escape }}"
-    {% unless include.controls == false %}controls{% endunless %}
-    {% if include.autoplay %}autoplay{% endif %}
-    {% if include.loop %}loop{% endif %}
-    {% if include.muted %}muted{% endif %}
-    playsinline
-  >
-    <source src="{{ include.src | relative_url | escape }}" type="video/mp4">
-    <a href="{{ include.src | relative_url | escape }}">Watch {{ include.title | escape }}</a>.
-  </video>
+<figure class="local-video"{% if include.max_width %} style="max-width: {{ include.max_width | escape }}; margin-inline: auto;"{% endif %}>
+  {% if site.buttondown_email and include.poster %}
+    <a href="{{ include.src | relative_url | escape }}"><img src="{{ include.poster | relative_url | escape }}" alt="{{ include.title | escape }}" style="width: 100%; max-width: {{ include.max_width | default: '640px' | escape }}; height: auto;"></a>
+  {% else %}
+    <video
+      class="local-video__player"
+      aria-label="{{ include.title | escape }}"
+      preload="metadata"
+      poster="{{ include.poster | relative_url | escape }}"
+      {% unless include.controls == false %}controls{% endunless %}
+      {% if include.autoplay %}autoplay{% endif %}
+      {% if include.loop %}loop{% endif %}
+      {% if include.muted %}muted{% endif %}
+      playsinline
+    >
+      <source src="{{ include.src | relative_url | escape }}" type="video/mp4">
+      <a href="{{ include.src | relative_url | escape }}">Watch {{ include.title | escape }}</a>.
+    </video>
+  {% endif %}
   {% if include.caption %}
     <figcaption><em>{{ include.caption | escape }}</em></figcaption>
   {% endif %}

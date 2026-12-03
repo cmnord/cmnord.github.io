@@ -12,6 +12,7 @@ require "net/http"
 require "nokogiri"
 require "optparse"
 require "uri"
+require "tmpdir"
 
 require "jekyll"
 
@@ -164,13 +165,17 @@ unless options[:output] || ENV["BUTTONDOWN_API_KEY"]&.length&.positive?
   abort "BUTTONDOWN_API_KEY is required to publish an email."
 end
 
-config = Jekyll.configuration(
-  "environment" => "production",
-  "quiet" => true,
-  "strict_front_matter" => true,
-)
-site = Jekyll::Site.new(config)
-site.process
+# Render email-specific media in isolation from the production website build.
+site = Dir.mktmpdir do |destination|
+  config = Jekyll.configuration(
+    "environment" => "production",
+    "quiet" => true,
+    "strict_front_matter" => true,
+    "buttondown_email" => true,
+    "destination" => destination,
+  )
+  Jekyll::Site.new(config).tap(&:process)
+end
 
 paths.each do |path|
   relative_path = path.delete_prefix("./").delete_prefix("/")
