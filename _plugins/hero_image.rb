@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# Selects each post's explicitly marked inline hero image, or its first image as
-# a fallback, for use in thumbnail previews and social metadata.
+# Default post thumbnails and social metadata to the marked hero or first image
+# when the post doesn't specify an image in front matter.
 module Jekyll
   class HeroImageGenerator < Generator
     safe true
@@ -15,7 +15,7 @@ module Jekyll
         validate_images(post, images, hero_images)
 
         image = hero_images.first || images.first
-        post.data["image"] = {
+        post.data["image"] ||= {
           "path" => normalize_path(image.attr.fetch("src"), site),
           "alt" => image.attr["alt"]
         }

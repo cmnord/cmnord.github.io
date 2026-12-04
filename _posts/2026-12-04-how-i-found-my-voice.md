@@ -2,6 +2,11 @@
 layout: post
 title: "How I found my voice"
 date: 2026-12-04
+image:
+  path: /assets/img/how-i-found-my-voice/tacit-demo-poster.jpg
+  alt: Claire wearing Tacit headphones and looking down at a laptop.
+  width: 960
+  height: 540
 ---
 
 I never thought I would be a person who dictates.
