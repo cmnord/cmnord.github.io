@@ -44,8 +44,12 @@ htmlproofer_ignored_urls=(
   '/medium\.com/'
   # The Free Dictionary rejects automated clients.
   '/medical-dictionary\.thefreedictionary\.com/'
+  # The New York Times rejects requests for this article from GitHub Actions.
+  'https://www.nytimes.com/2026/08/19/magazine/ai-dictation-app-wispr.html'
   # Google Scholar rejects automated clients.
   '/scholar\.google\.com/'
+  # Soylent's homepage returns 403 to GitHub Actions.
+  'https://www.soylent.com/'
   # Stack Overflow rejects automated clients.
   '/stackoverflow\.com/'
   # Tizen rejects automated clients.
@@ -75,6 +79,8 @@ htmlproofer_ignored_urls=(
 )
 
 htmlproofer_ignore_arg=$(IFS=,; echo "${htmlproofer_ignored_urls[*]}")
+# Validate production URLs against this build so new pages can pass before deployment.
 bundle exec htmlproofer ./_site \
+  --swap-urls '^https\://clairenord\.com/:/' \
   --no-ignore-empty-alt \
   --ignore-urls "$htmlproofer_ignore_arg"
