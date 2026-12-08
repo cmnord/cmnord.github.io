@@ -7,6 +7,13 @@ image:
   alt: Claire wearing Tacit headphones and looking down at a laptop.
   width: 960
   height: 540
+shared:
+  - name: Hacker News
+    url: https://news.ycombinator.com/item?id=50813556
+  - name: X
+    url: https://x.com/cnord19/status/2128992066000847242
+  - name: Bluesky
+    url: https://bsky.app/profile/cnord19.bsky.social/post/3n3uwez44gc2x
 ---
 
 I never thought I would be a person who dictates.
