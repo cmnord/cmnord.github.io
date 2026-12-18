@@ -7,7 +7,7 @@ permalink: /
 :stars: [Jynnie][jynnie], [Manuel][manuel], and I are starting something new.
 We founded [Napkin Math][napkin-math] in the [YC Spring 2026 batch][yc].
 
-:apple: I previously worked on operating system security at Apple, including
+:apple: I previously worked on operating systems security at Apple, including
 [Secure Exclaves][exclaves].
 Before that, I worked on performance infrastructure and the alerts platform at
 [Samsara][samsara].
