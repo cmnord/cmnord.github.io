@@ -7,7 +7,8 @@ permalink: /
 :stars: [Jynnie][jynnie], [Manuel][manuel], and I are starting something new.
 We founded [Napkin Math][napkin-math] in the [YC Spring 2026 batch][yc].
 
-:apple: I previously worked on Operating Systems security at [Apple][apple].
+:apple: I previously worked on operating systems security at Apple, including
+[Secure Exclaves][exclaves].
 Before that, I worked on performance infrastructure and the alerts platform at
 [Samsara][samsara].
 
@@ -46,7 +47,7 @@ systems with the MIT Lincoln Lab [Resilient Mission Computer][rmc] group.
 {% endif %}
 
 [aclima]: https://aclima.io/
-[apple]: https://support.apple.com/guide/security/welcome/web
+[exclaves]: https://security.apple.com/blog/secure-exclaves/
 [jynnie]: https://jynnie.me
 [manuel]: https://www.linkedin.com/in/manuelccastro/
 [napkin-math]: https://napkinmath.club
