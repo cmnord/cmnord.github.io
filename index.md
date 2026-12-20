@@ -13,7 +13,7 @@ Before that, I worked on performance infrastructure and the alerts platform at
 [Samsara][samsara].
 
 :turtle: I completed my S.B. and M.Eng in Computer Science at MIT. My M.Eng
-[thesis](/research) was on Software Transactional Memory (STM) for real-time
+[thesis](/education) was on Software Transactional Memory (STM) for real-time
 systems with the MIT Lincoln Lab [Resilient Mission Computer][rmc] group.
 
 {% assign latest_post = site.posts.first %}
