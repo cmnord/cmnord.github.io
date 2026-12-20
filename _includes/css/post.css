@@ -45,9 +45,17 @@
   margin-bottom: 0;
 }
 
+/* WebKit offsets outside bullets by the width of the floated course number. */
+li:has(> .course-number) {
+  contain: layout;
+  list-style-position: inside;
+  text-indent: -1em;
+}
+
 .course-number {
   float: right;
   margin-left: 16px;
+  text-indent: 0;
   color: var(--color-muted);
   font-family: var(--font-sans);
   font-size: 0.8em;
