@@ -19,6 +19,7 @@ port="${CONDUCTOR_PORT:-4000}"
 livereload_port="$((port + 1))"
 
 exec "$mise_bin" exec -- bundle exec jekyll serve \
+  --unpublished \
   --livereload \
   --port "$port" \
   --livereload-port "$livereload_port"
