@@ -67,19 +67,19 @@ h6 {
 }
 
 h1 {
-  font-size: 2em;
+  font-size: 2em; /* 16/8 of body font size */
 }
 
 h2 {
-  font-size: 1.625em;
+  font-size: 1.625em; /* 13/8 of body font size */
 }
 
 h3 {
-  font-size: 1.375em;
+  font-size: 1.25em; /* 10/8 of body font size */
 }
 
 h4 {
-  font-size: 1.125em;
+  font-size: 1.125em; /* 9/8 of body font size */
 }
 
 h5 {

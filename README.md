@@ -5,6 +5,20 @@
 - Design principles: [1][mfsite], [2][bettermfsite]
 - Medium blog posts imported by [`medium-to-jekyll`][m2j]
 
+## Style guide
+
+Our typography follows [Substack’s default theme][substack].
+We use Spectral for prose (`19px` on desktop, `17px` at widths up to `768px`),
+`1.6` line height, `20px` paragraph spacing, and bold system sans-serif
+headings.
+[Post and page titles](_includes/css/post.css) stay at `32px` on all screens.
+
+Our one departure is [H3](_includes/css/base.css).
+We use **10/8** of the body font size (`1.25em`) instead of 11/8 so subsections
+are easier to distinguish from sections.
+
+Google Fonts supplies Spectral and Source Code Pro.
+
 ## Setup
 
 This project uses [mise][mise] to install and run the tools pinned in
@@ -71,3 +85,4 @@ Open sourced under the [MIT license][license].
 [mise]: https://mise.jdx.dev/
 [noah]: http://noahmoroze.com
 [oxfmt]: https://github.com/oxc-project/oxc
+[substack]: https://data4democracy.substack.com/p/parties-are-electable-not-candidates
