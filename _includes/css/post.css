@@ -46,6 +46,11 @@
   margin-bottom: 0;
 }
 
+/* Keep tall illustrations from filling the whole screen on wide layouts. */
+.narrow {
+  width: min(100%, 30rem);
+}
+
 html[data-theme="dark"] .invert-in-dark {
   filter: invert(1) brightness(1.6);
 }

@@ -1,0 +1,16 @@
+<noscript><img class="narrow" src="{{ page.noscript_image.path | relative_url }}" alt="{{ page.noscript_image.alt | escape }}"></noscript>
+<figure id="rings-of-vim{% if include.repeat %}-again{% endif %}" class="rings-of-vim" hidden>
+  <pre tabindex="0" aria-label="Poem. Type a motion from the rings to move. Escape resets the cursor."><code></code></pre>
+  <div class="caption" role="status"></div>
+  <div class="motions narrow" role="group" aria-label="Choose a Vim motion"></div>
+</figure>
+
+{% unless include.repeat %}
+<style>
+  {% include the-rings-of-vim/demo.css %}
+</style>
+
+<script type="module">
+  {% include the-rings-of-vim/demo.js %}
+</script>
+{% endunless %}
