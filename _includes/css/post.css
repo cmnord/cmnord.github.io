@@ -46,6 +46,16 @@
   margin-bottom: 0;
 }
 
+html[data-theme="dark"] .invert-in-dark {
+  filter: invert(1) brightness(1.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .invert-in-dark {
+    filter: invert(1) brightness(1.6);
+  }
+}
+
 /* WebKit offsets outside bullets by the width of the floated course number. */
 li:has(> .course-number) {
   contain: layout;
