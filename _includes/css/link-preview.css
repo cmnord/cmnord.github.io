@@ -1,5 +1,5 @@
 /* A compact, bordered counterpart to the site's internal post-list rows. */
-.rich-link {
+.link-preview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 160px;
   min-height: 132px;
@@ -12,18 +12,18 @@
   text-decoration: none;
 }
 
-.rich-link--without-image {
+.link-preview--without-image {
   grid-template-columns: minmax(0, 1fr);
   min-height: 0;
 }
 
-.rich-link:hover,
-.rich-link:focus-visible {
+.link-preview:hover,
+.link-preview:focus-visible {
   border-color: var(--color-muted);
   text-decoration: none;
 }
 
-.rich-link__body {
+.link-preview__body {
   display: flex;
   min-width: 0;
   padding: 16px;
@@ -31,13 +31,13 @@
   justify-content: center;
 }
 
-.rich-link__title,
-.rich-link__description,
-.rich-link__url {
+.link-preview__title,
+.link-preview__description,
+.link-preview__url {
   display: block;
 }
 
-.rich-link__title {
+.link-preview__title {
   overflow: hidden;
   font-size: 16px;
   line-height: 21px;
@@ -45,7 +45,7 @@
   white-space: nowrap;
 }
 
-.rich-link__description {
+.link-preview__description {
   display: -webkit-box;
   margin-top: 5px;
   overflow: hidden;
@@ -56,7 +56,7 @@
   -webkit-line-clamp: 2;
 }
 
-.rich-link__url {
+.link-preview__url {
   margin-top: 8px;
   overflow: hidden;
   color: var(--color-muted);
@@ -66,7 +66,7 @@
   white-space: nowrap;
 }
 
-.rich-link__image {
+.link-preview__image {
   width: 160px;
   height: 100%;
   min-height: 132px;
@@ -75,20 +75,20 @@
 }
 
 @media (max-width: 520px) {
-  .rich-link {
+  .link-preview {
     grid-template-columns: minmax(0, 1fr) 108px;
     min-height: 116px;
   }
 
-  .rich-link__body {
+  .link-preview__body {
     padding: 13px;
   }
 
-  .rich-link__description {
+  .link-preview__description {
     -webkit-line-clamp: 1;
   }
 
-  .rich-link__image {
+  .link-preview__image {
     width: 108px;
     min-height: 116px;
   }
