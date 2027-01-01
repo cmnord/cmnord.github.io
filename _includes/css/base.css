@@ -156,6 +156,11 @@ video {
   height: auto;
 }
 
+/* Center post images. Link preview thumbnails occupy their own grid column. */
+.post-content img:not(.link-preview__image) {
+  margin-inline: auto;
+}
+
 img.emoji {
   display: inline;
 }
