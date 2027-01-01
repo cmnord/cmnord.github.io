@@ -1,0 +1,197 @@
+.rings-of-vim {
+  margin-top: 0;
+}
+.rings-of-vim .motions {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 10px auto 0;
+  padding: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: pinch-zoom;
+  /* Keep the corners of the rotated mobile rings inside the diagram. */
+  overflow: clip;
+  user-select: none;
+}
+.rings-of-vim .ring {
+  width: calc(100% * var(--ring) / 7);
+  grid-area: 1 / 1;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  position: relative;
+  pointer-events: none;
+}
+.rings-of-vim .motions::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 0.5em;
+  height: 1em;
+  background: var(--color-text);
+}
+.rings-of-vim .ring:has([aria-pressed="true"]) {
+  isolation: isolate;
+  border-color: transparent;
+}
+.rings-of-vim .ring:has([aria-pressed="true"])::before,
+.rings-of-vim .ring:has([aria-pressed="true"])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0.28;
+}
+.rings-of-vim .ring:has([aria-pressed="true"])::after {
+  inset: -3px;
+  border-width: 4px;
+  opacity: 1;
+  mask: conic-gradient(from var(--start), black var(--sweep), transparent 0);
+}
+.rings-of-vim button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  pointer-events: auto;
+  cursor: inherit;
+}
+.rings-of-vim button:nth-child(1) {
+  left: 0;
+}
+.rings-of-vim button:nth-child(2) {
+  left: 100%;
+}
+.rings-of-vim button:nth-child(3) {
+  top: 0;
+}
+.rings-of-vim button:nth-child(4) {
+  top: 100%;
+}
+.rings-of-vim kbd {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.rings-of-vim .ring:has([aria-pressed="true"]) kbd {
+  border-color: color-mix(in srgb, var(--ink) 65%, var(--color-bg));
+  background: color-mix(in srgb, var(--ink) 9%, var(--color-bg));
+}
+.rings-of-vim .ring button[aria-pressed="true"] kbd,
+.rings-of-vim [aria-current="true"] kbd,
+.rings-of-vim mark {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--color-bg);
+}
+/* In the quoted verses, emphasis inside a bold word marks the cursor. */
+.monospace-quote strong em,
+.rings-of-vim code b {
+  font-style: normal;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.rings-of-vim .caption div {
+  display: grid;
+  grid-template-columns: 2em 1fr;
+  place-items: baseline start;
+  column-gap: 0.6em;
+}
+.rings-of-vim .caption div + div {
+  margin-top: 0.28em;
+}
+.rings-of-vim [aria-current="true"] {
+  color: var(--color-text);
+}
+/* Keep the space for the caption so the rings don't jump on pointer exit. */
+.rings-of-vim:not(:has([aria-pressed="true"])) :is(.caption, svg) {
+  visibility: hidden;
+}
+.rings-of-vim .stop {
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  box-shadow: inset 0 -2px var(--ink);
+  text-shadow:
+    0 -1px var(--color-code-background),
+    0 1px var(--color-code-background);
+}
+.rings-of-vim mark {
+  box-shadow: 0 0 0 1px var(--ink);
+  border-radius: 2px;
+}
+.rings-of-vim pre {
+  white-space: pre;
+  margin: 0;
+  line-height: 1.4;
+}
+.rings-of-vim code {
+  display: block;
+  position: relative;
+  padding-left: 3ch;
+  isolation: isolate;
+}
+.rings-of-vim svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-linejoin: round;
+}
+.rings-of-vim path {
+  opacity: 0.19;
+}
+.rings-of-vim path.active {
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  opacity: 0.93;
+}
+.rings-of-vim code::before {
+  content: attr(data-numbers);
+  position: absolute;
+  left: 0;
+  padding-right: 0.75ch;
+  border-right: 1px solid var(--color-border);
+  color: var(--color-muted);
+  user-select: none;
+}
+@media (max-width: 370px) {
+  .rings-of-vim pre {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .rings-of-vim pre {
+    font-size: 11px;
+  }
+}
+@media (max-width: 510px) {
+  .rings-of-vim .motions {
+    max-width: max(288px, 100svh - 255px);
+  }
+  /* Stagger alternate pairs so adjacent keycaps stay easy to tap. */
+  .rings-of-vim .ring {
+    width: calc(9% + 13% * var(--ring));
+  }
+  .rings-of-vim .ring:nth-child(even) {
+    rotate: 45deg;
+  }
+  /* Keep both the keys and the directional highlight upright. */
+  .rings-of-vim .ring:nth-child(even) button,
+  .rings-of-vim .ring:nth-child(even)::after {
+    rotate: -45deg;
+  }
+}
