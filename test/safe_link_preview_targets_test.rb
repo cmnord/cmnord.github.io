@@ -44,7 +44,7 @@ class SafeLinkPreviewTargetsTest < Minitest::Test
     link = render_preview("javascript:alert(document.domain)")
 
     assert_equal SOURCE_URL, link["href"]
-    assert_equal SOURCE_URL, link.at_css(".rich-link__url").text
+    assert_equal SOURCE_URL, link.at_css(".link-preview__url").text
   end
 
   def test_valid_http_canonical_url_is_preserved
@@ -69,6 +69,6 @@ class SafeLinkPreviewTargetsTest < Minitest::Test
     HTML
 
     document = Nokogiri::HTML5.fragment(Jekyll::Embed.embed(SOURCE_URL))
-    document.at_css("a.rich-link")
+    document.at_css("a.link-preview")
   end
 end
