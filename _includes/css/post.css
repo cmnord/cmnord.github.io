@@ -24,6 +24,7 @@
   line-height: 20px;
 }
 
+/* Like Substack, keep titles the same size even when the body text shrinks. */
 .post-title,
 .page-title {
   margin: 0;
