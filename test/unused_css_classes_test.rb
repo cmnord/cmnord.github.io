@@ -2,91 +2,98 @@
 
 require_relative "test_helper"
 
-require "set"
+require "crass"
+require "kramdown"
+require "kramdown-parser-gfm"
+require "nokogiri"
 require "yaml"
 
 class UnusedCssClassesTest < Minitest::Test
   REPO_ROOT = File.expand_path("..", __dir__)
-  CSS_CLASS_PATTERN = /(?<![\w-])\.([a-zA-Z_][\w-]*)/
-  CLASS_ATTRIBUTE_PATTERN = /\bclass\s*=\s*(["'])(.*?)\1/m
-  CLASS_NAME_PATTERN = /[a-zA-Z_][\w-]*/
-  KRAMDOWN_ATTRIBUTE_PATTERN = /\{:[^}]+\}/
+  # Rouge generates these entire stylesheets, including tokens no post uses.
+  ROUGE_STYLES = %w[_includes/css/syntax.css _includes/css/syntax-dark.css].freeze
 
-  # Kramdown and Rouge create these selectors while rendering Markdown, so they
-  # do not appear literally in source class attributes. Rouge's generated
-  # syntax stylesheets are omitted below for the same reason.
-  GENERATED_CLASSES = Set["footnote", "footnotes", "highlight", "reversefootnote"].freeze
+  JAVASCRIPT_CLASSES = Set[
+    # assets/js/code-wrap.js
+    "code-wrap-toggle",
+    # _includes/the-rings-of-vim/demo.js
+    "ring", "stop", "active",
+  ].freeze
 
   def test_authored_css_classes_are_referenced
-    unused_classes = css_classes - referenced_classes - GENERATED_CLASSES
+    paths = Dir.glob("**/*.{css,html,liquid,md}", base: REPO_ROOT)
+    paths.reject! { |path| path.start_with?("_site/", "vendor/", "node_modules/", "test/") }
+    sources = (paths - ROUGE_STYLES).to_h { |path| [path, File.read(File.join(REPO_ROOT, path))] }
 
-    assert_empty unused_classes, <<~MESSAGE
-      Unused CSS class selectors: #{unused_classes.to_a.sort.join(", ")}
-      Remove each selector or reference its class from markup or JavaScript.
-    MESSAGE
+    settings = YAML.safe_load_file(File.join(REPO_ROOT, "_data/settings.yml"))
+    icons = settings.fetch("social", []).filter_map { |item| "fa-#{item["icon"]}" if item["icon"] }
+    unused = unused_classes(sources, icons)
+    assert_empty unused, "Unused CSS classes:\n#{unused.join("\n")}"
+  end
+
+  def test_class_references_in_post_includes
+    unused = unused_classes(
+      "_includes/post/demo.css" => <<~CSS,
+        /* .comment */
+        @media (max-width: 510px) {
+          pre.poem:has(.unused) .ring.active { background: url(demo.png); }
+        }
+      CSS
+      "_includes/post/demo.html" => <<~HTML,
+        <style>.inline, .missing { content: ".text"; }</style>
+        <pre class="poem{% if page.large %} large{% endif %}"></pre>
+      HTML
+      "_posts/post.md" => <<~MD
+        Caption
+        {: .inline}
+
+        ```html
+        <div class="missing"></div>
+        ```
+      MD
+    )
+
+    assert_equal ["_includes/post/demo.css: .unused", "_includes/post/demo.html: .missing"], unused
   end
 
   private
 
-  def css_classes
-    stylesheet_paths.each_with_object(Set.new) do |path, classes|
-      css = File.read(path).gsub(%r{/\*.*?\*/}m, "")
-      css.scan(CSS_CLASS_PATTERN) { |match| classes << match.first }
-    end
-  end
+  # Scan source so drafts and both branches of conditional templates are covered
+  # without a build. Compare class names across files, including inline demos.
+  def unused_classes(sources, icons = [])
+    declared = {}
+    # jemoji and Rouge add these during the site build.
+    referenced = Set["emoji", "highlight"].merge(icons).merge(JAVASCRIPT_CLASSES)
 
-  def referenced_classes
-    markup_classes | markdown_classes | javascript_classes | configured_classes
-  end
-
-  def markup_classes
-    markup_paths.each_with_object(Set.new) do |path, classes|
-      File.read(path).scan(CLASS_ATTRIBUTE_PATTERN) do |_quote, value|
-        value.scan(CLASS_NAME_PATTERN) { |class_name| classes << class_name }
+    sources.each do |path, source|
+      if path.end_with?(".css")
+        declared[path] = css_classes(source)
+      else
+        document = parse_markup(path, source)
+        document.css("[class]").each { |node| referenced.merge(node["class"].split) }
+        declared[path] = document.css("style").flat_map { |node| css_classes(node.text) }
       end
     end
-  end
 
-  def markdown_classes
-    markdown_paths.each_with_object(Set.new) do |path, classes|
-      File.read(path).scan(KRAMDOWN_ATTRIBUTE_PATTERN) do |attributes|
-        attributes.scan(CSS_CLASS_PATTERN) { |match| classes << match.first }
-      end
+    declared.flat_map do |path, classes|
+      classes.uniq.sort.filter_map { |name| "#{path}: .#{name}" unless referenced.include?(name) }
     end
   end
 
-  def javascript_classes
-    javascript = javascript_paths.map { |path| File.read(path) }.join("\n")
-
-    css_classes.each_with_object(Set.new) do |class_name, classes|
-      pattern = /(?<![\w-])#{Regexp.escape(class_name)}(?![\w-])/
-      classes << class_name if javascript.match?(pattern)
+  def parse_markup(path, source)
+    markup = source.gsub(/\{%[- ]*comment\b.*?endcomment\s*-?%\}/m, "")
+    markup.gsub!(/\{%.*?%\}|\{\{.*?\}\}/m, " ")
+    if path.end_with?(".md")
+      markup = Kramdown::Document.new(markup, input: "GFM", syntax_highlighter: nil).to_html
     end
+    Nokogiri::HTML5.parse(markup)
   end
 
-  def configured_classes
-    settings = YAML.safe_load_file(File.join(REPO_ROOT, "_data/settings.yml"))
-    settings.fetch("social", []).each_with_object(Set.new) do |item, classes|
-      classes << "fa-#{item.fetch("icon")}" if item["icon"]
+  # A class is a dot followed by a CSS identifier, including inside :is() and
+  # :has(). Tokenizing keeps comments, URLs, strings and decimals out of the set.
+  def css_classes(css)
+    Crass::Tokenizer.tokenize(css).each_cons(2).filter_map do |dot, name|
+      name[:value] if dot[:raw] == "." && name[:node] == :ident
     end
-  end
-
-  def stylesheet_paths
-    Dir[File.join(REPO_ROOT, "_includes/css/*.css")].reject do |path|
-      File.basename(path).start_with?("syntax")
-    end
-  end
-
-  def markup_paths
-    Dir[File.join(REPO_ROOT, "{_includes,_layouts,_posts,menu}/**/*.{html,md}")] +
-      Dir[File.join(REPO_ROOT, "*.md")]
-  end
-
-  def markdown_paths
-    Dir[File.join(REPO_ROOT, "{_posts,menu}/**/*.md")] + Dir[File.join(REPO_ROOT, "*.md")]
-  end
-
-  def javascript_paths
-    Dir[File.join(REPO_ROOT, "assets/js/**/*.js")]
   end
 end

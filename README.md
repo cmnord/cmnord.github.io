@@ -5,11 +5,25 @@
 - Design principles: [1][mfsite], [2][bettermfsite]
 - Medium blog posts imported by [`medium-to-jekyll`][m2j]
 
+## Style guide
+
+Our typography follows [Substack’s default theme][substack].
+We use Spectral for prose (`19px` on desktop, `17px` at widths up to `768px`),
+`1.6` line height, `20px` paragraph spacing, and bold system sans-serif
+headings.
+[Post and page titles](_includes/css/post.css) stay at `32px` on all screens.
+
+Our one departure is [H3](_includes/css/base.css).
+We use **10/8** of the body font size (`1.25em`) instead of 11/8 so subsections
+are easier to distinguish from sections.
+
+Google Fonts supplies Spectral and Source Code Pro.
+
 ## Setup
 
 This project uses [mise][mise] to install and run the tools pinned in
 `mise.toml`. Install and activate mise once, then run the setup script to
-install Ruby, Bundler, [oxfmt][oxfmt], and the project's gems:
+install Ruby, Bundler, [Oxfmt and Oxlint][oxc], and the project's gems:
 
 ```sh
 ./scripts/setup.sh
@@ -27,11 +41,12 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Run `./scripts/serve.sh` and open <http://localhost:4000>.
 
-To format, run `mise exec -- oxfmt .`. To run the checks that do not require a
-site build:
+To format, run `mise exec -- oxfmt .`. Oxlint checks JavaScript files with its
+default rules, and CI fails on warnings. These checks work without a site build.
 
 ```sh
 mise exec -- oxfmt --check .
+mise exec -- oxlint --deny-warnings .
 mise exec -- bundle exec ruby test/run.rb
 ```
 
@@ -70,4 +85,5 @@ Open sourced under the [MIT license][license].
 [mfsite]: http://motherfuckingwebsite.com/
 [mise]: https://mise.jdx.dev/
 [noah]: http://noahmoroze.com
-[oxfmt]: https://github.com/oxc-project/oxc
+[oxc]: https://github.com/oxc-project/oxc
+[substack]: https://data4democracy.substack.com/p/parties-are-electable-not-candidates

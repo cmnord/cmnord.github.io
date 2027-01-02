@@ -2,7 +2,8 @@
   Code
 */
 code,
-pre {
+pre,
+.monospace-quote {
   font-family: var(--font-code);
   font-variant-ligatures: none;
 }
@@ -24,6 +25,22 @@ h6 code {
   font-size: 0.8em;
 }
 
+/* .monospace-quote is for blockquotes where whitespace matters, like the
+   poems in The Rings of Vim. Reuse the font size, line height, and
+   horizontal scrolling of code blocks. */
+pre,
+.monospace-quote {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+/* Browsers collapse spaces and newlines inside paragraphs by default, even
+   in a monospace font. Preserve the original line breaks and indentation. */
+.monospace-quote > p {
+  white-space: pre;
+}
+
 pre {
   display: block;
   margin-top: 0;
@@ -32,9 +49,6 @@ pre {
   padding: 18px 20px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  font-size: 13px;
-  line-height: 1.6;
-  overflow-x: auto;
   overflow-y: hidden;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -52,17 +66,17 @@ pre code {
   background-color: transparent;
 }
 
-pre.highlight.code-nowrap {
-  white-space: pre;
-  overflow-wrap: normal;
-}
-
-.highlight.has-code-wrap-toggle {
+.highlight:has(> .code-wrap-toggle) {
   position: relative;
 }
 
-.highlight.has-code-wrap-toggle pre.highlight {
+.code-wrap-toggle + pre.highlight {
   padding-right: 3rem;
+}
+
+.code-wrap-toggle[aria-pressed="false"] + pre.highlight {
+  white-space: pre;
+  overflow-wrap: normal;
 }
 
 .code-wrap-toggle {
@@ -100,8 +114,12 @@ pre.highlight.code-nowrap {
 }
 
 @media (max-width: 768px) {
+  pre,
+  .monospace-quote {
+    font-size: 12px;
+  }
+
   pre {
     padding: 16px;
-    font-size: 12px;
   }
 }

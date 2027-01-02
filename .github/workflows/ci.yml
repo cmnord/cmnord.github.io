@@ -16,9 +16,11 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@v4
         with:
-          install_args: github:oxc-project/oxc
+          install_args: github:oxc-project/oxc oxlint
       - name: Check formatting
         run: mise exec -- oxfmt --check .
+      - name: Lint JavaScript
+        run: mise exec -- oxlint --deny-warnings .
 
   build:
     runs-on: ubuntu-latest

@@ -4,3 +4,4 @@ ruby = "3.4.10"
 # build from the `oxfmt` npm package, which also formats .html and would
 # reformat the Liquid templates in _includes/ and _layouts/.
 "github:oxc-project/oxc" = { version = "apps_v1.78.0", matching = "oxfmt" }
+oxlint = "1.78.0"

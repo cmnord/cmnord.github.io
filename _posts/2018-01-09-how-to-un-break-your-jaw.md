@@ -73,7 +73,7 @@ For the fracture on the jaw body, the doctors decided to do an “[internal
 fixation][internal-fixation]”, where they put a small titanium plate across the
 break to fixate it. The plate looks like this:
 
-![A hand-drawn fixation plate with an arrow labeling its screw holes]({{ site.github.url }}/assets/img/jaw/plate.png)
+![A hand-drawn fixation plate with an arrow labeling its screw holes]({{ site.github.url }}/assets/img/jaw/plate.png){: .invert-in-dark}
 
 The plate goes from a bit before the corner of my jaw on the right to a little
 past the curve at the front of my chin. The plate is 10cm long (about the length
@@ -226,7 +226,7 @@ At this week’s doctor’s appointment I was put in lighter “guided elastics�
 let me open my mouth. I had an elastic band on each side of my mouth in the
 following positions:
 
-![A hand-drawn diagram numbering the five elastic positions around the teeth]({{ site.github.url }}/assets/img/jaw/elastics.png)
+![A hand-drawn diagram numbering the five elastic positions around the teeth]({{ site.github.url }}/assets/img/jaw/elastics.png){: .invert-in-dark}
 _I remembered the positions as 5–2–3–4, like room 5-234 for HackMIT meetings!_
 {: .caption}
 

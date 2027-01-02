@@ -78,6 +78,13 @@ def email_body(post, canonical_url)
   article = page.at_css("article.post-content")
   abort "Could not find the rendered post body for #{post.relative_path}." unless article
 
+  # Email omits the site's CSS. Without <pre> the lines collapse into one
+  # paragraph, and the cursor would appear as an italic letter.
+  article.css("blockquote.monospace-quote > p").each { |stanza| stanza.name = "pre" }
+  article.css("blockquote.monospace-quote strong em").each do |cursor|
+    cursor["style"] = "font-style: normal; background-color: #363737; color: #fff !important"
+  end
+
   # Preserve Rouge's highlighting without relying on paid custom CSS. The
   # !important colors survive Buttondown's universal text-color rule.
   article.css("pre code span").each do |span|

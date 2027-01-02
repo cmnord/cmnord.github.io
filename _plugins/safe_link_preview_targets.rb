@@ -18,11 +18,11 @@ module SafeLinkPreviewTargets
     document = Nokogiri::HTML5.fragment(rendered)
     changed = false
 
-    document.css("a.rich-link").each do |link|
+    document.css("a.link-preview").each do |link|
       next if http_url?(link["href"])
 
       link["href"] = source_url
-      link.at_css(".rich-link__url")&.content = source_url
+      link.at_css(".link-preview__url")&.content = source_url
       changed = true
     end
 
