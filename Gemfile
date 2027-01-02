@@ -10,6 +10,8 @@ group :jekyll_plugins do
 end
 
 group :test do
+  # The unused CSS test uses Crass to distinguish class selectors from dots in URLs, strings, and comments.
+  gem "crass", "~> 1.0"
   gem "html-proofer", "~> 5.2"
   gem "minitest", "~> 6.0"
 end
