@@ -288,6 +288,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  crass (~> 1.0)
   html-proofer (~> 5.2)
   jekyll-cache-bust (~> 0.0.1)
   jekyll-embed-urls (~> 0.6.6)
