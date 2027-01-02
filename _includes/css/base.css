@@ -316,12 +316,21 @@ kbd {
   body {
     font-size: 17px;
   }
+  /* Let wide tables scroll sideways so words and inline code stay intact. */
   .post-content table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: normal;
     font-size: 14px;
+  }
+  .post-content table code {
+    white-space: nowrap;
   }
   .post-content table th,
   .post-content table td {
-    padding: 8px 10px;
+    padding: 8px 6px;
   }
 }
 @media print {
