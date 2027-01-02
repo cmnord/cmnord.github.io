@@ -320,8 +320,7 @@ kbd {
     overflow-wrap: normal;
     font-size: 14px;
   }
-  /* Exclude <pre> so the wrap toggle still works for code blocks. */
-  .post-content table :not(pre) > code {
+  .post-content table code {
     white-space: nowrap;
   }
   .post-content table th,
