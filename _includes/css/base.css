@@ -311,6 +311,7 @@ kbd {
   body {
     font-size: 17px;
   }
+  /* Let wide tables scroll sideways so words and inline code stay intact. */
   .post-content table {
     display: block;
     width: fit-content;
