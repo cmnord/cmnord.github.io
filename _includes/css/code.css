@@ -66,17 +66,17 @@ pre code {
   background-color: transparent;
 }
 
-pre.highlight.code-nowrap {
-  white-space: pre;
-  overflow-wrap: normal;
-}
-
-.highlight.has-code-wrap-toggle {
+.highlight:has(> .code-wrap-toggle) {
   position: relative;
 }
 
-.highlight.has-code-wrap-toggle pre.highlight {
+.code-wrap-toggle + pre.highlight {
   padding-right: 3rem;
+}
+
+.code-wrap-toggle[aria-pressed="false"] + pre.highlight {
+  white-space: pre;
+  overflow-wrap: normal;
 }
 
 .code-wrap-toggle {
