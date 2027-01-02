@@ -23,7 +23,7 @@ Google Fonts supplies Spectral and Source Code Pro.
 
 This project uses [mise][mise] to install and run the tools pinned in
 `mise.toml`. Install and activate mise once, then run the setup script to
-install Ruby, Bundler, [oxfmt][oxfmt], and the project's gems:
+install Ruby, Bundler, [Oxfmt and Oxlint][oxc], and the project's gems:
 
 ```sh
 ./scripts/setup.sh
@@ -41,11 +41,12 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Run `./scripts/serve.sh` and open <http://localhost:4000>.
 
-To format, run `mise exec -- oxfmt .`. To run the checks that do not require a
-site build:
+To format, run `mise exec -- oxfmt .`. Oxlint checks JavaScript files with its
+default rules, and CI fails on warnings. These checks work without a site build.
 
 ```sh
 mise exec -- oxfmt --check .
+mise exec -- oxlint --deny-warnings .
 mise exec -- bundle exec ruby test/run.rb
 ```
 
@@ -84,5 +85,5 @@ Open sourced under the [MIT license][license].
 [mfsite]: http://motherfuckingwebsite.com/
 [mise]: https://mise.jdx.dev/
 [noah]: http://noahmoroze.com
-[oxfmt]: https://github.com/oxc-project/oxc
+[oxc]: https://github.com/oxc-project/oxc
 [substack]: https://data4democracy.substack.com/p/parties-are-electable-not-candidates
